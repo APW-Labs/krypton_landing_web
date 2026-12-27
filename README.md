@@ -20,6 +20,10 @@ Set DOWNLOAD_URL in src/content.js.
 
 The selected light or dark theme is stored locally in the browser.
 
+## Source
+
+Project source: https://github.com/APW-Labs/krypton
+
 ## Features
 
 - Responsive Krypton product presentation
