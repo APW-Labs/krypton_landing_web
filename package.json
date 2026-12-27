@@ -1,6 +1,7 @@
 {
   "name": "krypton-web",
   "description": "Responsive marketing site for Krypton",
+  "description": "Responsive marketing site for Krypton",
   "private": true,
   "type": "module",
   "scripts": {
