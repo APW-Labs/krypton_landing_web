@@ -138,6 +138,7 @@ export default function App() {
             href="https://github.com/APW-Labs/krypton"
             target="_blank"
             rel="noreferrer"
+            aria-label="View Krypton source code on GitHub (opens in a new tab)"
           >
             Source code
           </a>
@@ -287,6 +288,7 @@ export default function App() {
           href="https://github.com/APW-Labs/krypton"
           target="_blank"
           rel="noreferrer"
+          aria-label="View Krypton source code on GitHub (opens in a new tab)"
         >
           Source code
         </a>
