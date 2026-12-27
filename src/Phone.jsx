@@ -2,7 +2,11 @@ import { Icon, Logo } from "./icons.jsx";
 export default function Phone() {
   return (
     <div className="arch">
-      <div className="frame" role="img" aria-label="Krypton home screen">
+      <div
+        className="frame"
+        role="img"
+        aria-label="Illustration of the Krypton encrypted vault home screen"
+      >
         <div className="screen">
           <div className="row">
             <Logo />
