@@ -8,6 +8,14 @@ React and Vite, with Material 3 Expressive styling.
 
 Set DOWNLOAD_URL in src/content.js.
 
+## Product features
+
+- Responsive vault and security presentation
+- Persistent light and dark themes
+- Scroll-aware section navigation
+- Expressive Material-inspired interactions
+- Reduced-motion support
+
 ## Features
 
 - Responsive Krypton product presentation
