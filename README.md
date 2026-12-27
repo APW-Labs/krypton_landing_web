@@ -16,6 +16,10 @@ Set DOWNLOAD_URL in src/content.js.
 - Expressive Material-inspired interactions
 - Reduced-motion support
 
+## Theming
+
+The selected light or dark theme is stored locally in the browser.
+
 ## Features
 
 - Responsive Krypton product presentation
