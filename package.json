@@ -3,6 +3,9 @@
   "description": "Responsive marketing site for Krypton",
   "description": "Responsive marketing site for Krypton",
   "private": true,
+  "engines": {
+    "node": ">=18"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
