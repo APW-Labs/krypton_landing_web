@@ -129,6 +129,7 @@ export default function App() {
               key={id}
               href={`#${id}`}
               className={activeSection === id ? "active" : ""}
+              aria-current={activeSection === id ? "page" : undefined}
             >
               {n}
             </a>
