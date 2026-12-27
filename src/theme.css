@@ -638,6 +638,20 @@ details[open] span { transform: rotate(45deg); rotate: none; }
   outline-offset: 4px;
 }
 
+@media print {
+  header {
+    position: static;
+  }
+  .arch,
+  .theme-toggle,
+  .actions {
+    display: none;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
+
 /* Header section indicator */
 nav a.active::after,
 nav a:hover::after { transform: scaleX(1); }
