@@ -633,6 +633,11 @@ details[open] span { transform: rotate(45deg); rotate: none; }
   [data-reveal] { opacity: 1; transform: none; }
 }
 
+/* Keyboard focus remains distinct from pointer hover and press treatments. */
+:focus-visible {
+  outline-offset: 4px;
+}
+
 /* Header section indicator */
 nav a.active::after,
 nav a:hover::after { transform: scaleX(1); }
