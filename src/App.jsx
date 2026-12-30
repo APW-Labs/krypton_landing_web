@@ -135,7 +135,7 @@ export default function App() {
             </a>
           ))}
           <a
-            href="https://github.com/APW-Labs/krypton"
+            href="https://github.com/apwlabs/krypton"
             target="_blank"
             rel="noreferrer"
             aria-label="View Krypton source code on GitHub (opens in a new tab)"
@@ -285,7 +285,7 @@ export default function App() {
       <footer>
         Krypton, a private vault for Android ·{" "}
         <a
-          href="https://github.com/APW-Labs/krypton"
+          href="https://github.com/apwlabs/krypton"
           target="_blank"
           rel="noreferrer"
           aria-label="View Krypton source code on GitHub (opens in a new tab)"

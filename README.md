@@ -1,6 +1,6 @@
 # Krypton Web
 
-Marketing website for [Krypton](https://github.com/APW-Labs/krypton), an Android application for storing sensitive information privately on-device.
+Marketing website for [Krypton](https://github.com/apwlabs/krypton), an Android application for storing sensitive information privately on-device.
 
 This repository contains the responsive product website, including product features, privacy information, release notes, FAQs, download calls-to-action, and links to the Krypton source repository.
 
@@ -75,11 +75,11 @@ The selected theme is stored in browser `localStorage` under `krypton-theme`. Th
 
 ## Privacy claims
 
-The website communicates that Krypton’s app data remains on-device and that the app does not require internet permission. Those claims describe the Krypton application and should be kept consistent with the implementation and Android manifest in the [main Krypton repository](https://github.com/APW-Labs/krypton).
+The website communicates that Krypton’s app data remains on-device and that the app does not require internet permission. Those claims describe the Krypton application and should be kept consistent with the implementation and Android manifest in the [main Krypton repository](https://github.com/apwlabs/krypton).
 
 ## Source
 
-- Krypton application: https://github.com/APW-Labs/krypton
+- Krypton application: https://github.com/apwlabs/krypton
 - This website repository: the repository containing this README
 
 ## License
