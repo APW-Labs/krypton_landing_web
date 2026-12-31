@@ -96,6 +96,184 @@ h3 {
   align-items: center;
   padding-top: 80px;
 }
+.trailer {
+  display: grid;
+  gap: 32px;
+  padding-top: 24px;
+}
+.trailer-copy {
+  max-width: 720px;
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+.trailer-copy h2 {
+  margin: 0;
+}
+.trailer-copy p {
+  color: #d8c2be;
+  font-size: 18px;
+}
+.trailer-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #75453f;
+  border-radius: 32px;
+  background: #090606;
+  box-shadow: 0 10px 28px #0004;
+  isolation: isolate;
+}
+.trailer-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #090606;
+  cursor: pointer;
+}
+.trailer-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, #090606ee 0%, transparent 36%),
+    linear-gradient(90deg, #09060655, transparent 28%);
+}
+.trailer-kicker {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  background: #090606aa;
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.trailer-kicker span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffb68a;
+  box-shadow: 0 0 0 5px #ffb68a26;
+}
+.trailer-center-play,
+.trailer-unmute,
+.trailer-controls button {
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+}
+.trailer-center-play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #09060688;
+  backdrop-filter: blur(16px);
+  transform: translate(-50%, -50%);
+  transition: transform 260ms var(--m3-expressive-spring), background-color 180ms var(--m3-emphasized);
+}
+.trailer-center-play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #93201acc;
+}
+.trailer-center-play span {
+  margin-left: 5px;
+  font-size: 26px;
+}
+.trailer-center-play svg,
+.trailer-unmute svg,
+.trailer-controls svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trailer-center-play svg {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  fill: currentColor;
+  stroke: none;
+}
+.trailer-unmute {
+  position: absolute;
+  z-index: 4;
+  right: 18px;
+  bottom: 78px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #ffffff35;
+  border-radius: 999px;
+  background: #090606cc;
+  backdrop-filter: blur(14px);
+  font-weight: 800;
+}
+.trailer-unmute:hover {
+  background: #93201acc;
+}
+.trailer-controls {
+  position: absolute;
+  z-index: 4;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+}
+.trailer-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trailer-controls button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #09060688;
+  backdrop-filter: blur(10px);
+  font-size: 15px;
+}
+.trailer-controls button:hover {
+  background: #93201acc;
+}
+.trailer-fullscreen {
+  margin-left: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .intro {
   flex: 1 1 320px;
   display: flex;
@@ -522,6 +700,22 @@ footer {
   .private {
     padding: 32px;
   }
+  .trailer-player {
+    border-radius: 20px;
+  }
+  .trailer-kicker {
+    top: 12px;
+    left: 12px;
+  }
+  .trailer-controls {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+  }
+  .trailer-unmute {
+    right: 12px;
+    bottom: 60px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -684,6 +878,7 @@ html[data-theme="light"] ol p,
 html[data-theme="light"] .when p,
 html[data-theme="light"] ul,
 html[data-theme="light"] details p,
+html[data-theme="light"] .trailer-copy p,
 html[data-theme="light"] footer { color: #514b50; }
 html[data-theme="light"] .group > *,
 html[data-theme="light"] .btn.alt,
