@@ -1,13 +1,144 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Phone from "./Phone.jsx";
 import { Icon, Logo } from "./icons.jsx";
 import { DOWNLOAD_URL, vaults, steps, releases, faqs } from "./content.js";
+import trailerUrl from "../assets/krypton_trailer_expressive.mp4";
 
 const Download = ({ className }) => (
   <a className={className} href={DOWNLOAD_URL || "#get"}>
     Download for Android
   </a>
 );
+
+function TrailerPlayer({ src }) {
+  const playerRef = useRef(null);
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const player = playerRef.current;
+    if (!video || !player) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.muted = true;
+          setMuted(true);
+          video.play().catch(() => setPlaying(false));
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.55 }
+    );
+
+    observer.observe(player);
+    return () => observer.disconnect();
+  }, []);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => setPlaying(false));
+    else video.pause();
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
+
+  const toggleFullscreen = () => {
+    const player = playerRef.current;
+    if (!player) return;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else player.requestFullscreen?.();
+  };
+
+  return (
+    <div className="trailer-player" ref={playerRef}>
+      <video
+        ref={videoRef}
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        aria-label="Krypton product trailer"
+        onClick={togglePlayback}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      >
+        <source src={src} type="video/mp4" />
+        Your browser does not support embedded video.
+      </video>
+      <div className="trailer-glow" aria-hidden="true" />
+      <div className="trailer-kicker" aria-hidden="true">
+        <span />
+        Krypton trailer
+      </div>
+      {!playing && (
+        <button
+          type="button"
+          className="trailer-center-play"
+          onClick={togglePlayback}
+          aria-label="Play trailer"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M8 5.5 19 12 8 18.5z" />
+          </svg>
+        </button>
+      )}
+      {muted && (
+        <button
+          type="button"
+          className="trailer-unmute"
+          onClick={toggleMute}
+          aria-label="Turn trailer sound on"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6" />
+          </svg>
+          <span>Tap for sound</span>
+        </button>
+      )}
+      <div className="trailer-controls">
+        <div className="trailer-controls-row">
+          <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause trailer" : "Play trailer"}>
+            {playing ? (
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 5v14M16 5v14" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 5.5 19 12 8 18.5z" />
+              </svg>
+            )}
+          </button>
+          <button type="button" onClick={toggleMute} aria-label={muted ? "Turn trailer sound on" : "Mute trailer"}>
+            {muted ? (
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14" />
+              </svg>
+            )}
+          </button>
+          <button type="button" className="trailer-fullscreen" onClick={toggleFullscreen} aria-label="View trailer fullscreen">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -177,6 +308,20 @@ export default function App() {
             </div>
           </div>
           <Phone />
+        </section>
+        <section className="trailer" aria-labelledby="trailer-title" data-reveal>
+          <div className="trailer-copy">
+            <span className="badge">Product trailer</span>
+            <h2 id="trailer-title">See Krypton in action</h2>
+            <p>
+              Take a quick look at a simpler, more private way to organize the
+              things you need to keep secure.
+            </p>
+          </div>
+          <TrailerPlayer src={trailerUrl} />
+          <p id="trailer-description" className="sr-only">
+            A trailer showing Krypton, a private encrypted vault for Android.
+          </p>
         </section>
         <section id="features" data-reveal>
           <h2>
