@@ -1,4 +1,4 @@
-export const DOWNLOAD_URL = ""; // your Play Store or APK link
+export const DOWNLOAD_URL = "https://github.com/apwlabs/krypton/releases"; // your Play Store or APK link
 export const vaults = [
   [
     "Passwords",
